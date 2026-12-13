@@ -1,224 +1,282 @@
-let innermenu = document.querySelectorAll(".has-submenu");
-let submenu = document.querySelectorAll(".submenu-nav");
 
-for (let i = 0; i < innermenu.length; i++) {
-  innermenu[i].addEventListener("mouseenter", function () {
-    submenu[i].style.visibility = "visible";
-    submenu[i].style.opacity = "1";
-    submenu[i].style.pointerEvents = "visible";
-  });
+// =====================================
+// 1. DROPDOWN MENU
+// =====================================
+
+let menus = document.querySelectorAll(".has-submenu");
+
+for (let i = 0; i < menus.length; i++) {
+
+    menus[i].addEventListener("mouseenter", function () {
+
+        let submenu = menus[i].querySelector(".submenu-nav");
+
+        if (submenu) {
+            submenu.style.visibility = "visible";
+            submenu.style.opacity = "1";
+            submenu.style.pointerEvents = "auto";
+        }
+
+    });
+
+    menus[i].addEventListener("mouseleave", function () {
+
+        let submenu = menus[i].querySelector(".submenu-nav");
+
+        if (submenu) {
+            submenu.style.visibility = "hidden";
+            submenu.style.opacity = "0";
+            submenu.style.pointerEvents = "none";
+        }
+
+    });
+
 }
 
-for (let i = 0; i < innermenu.length; i++) {
-  innermenu[i].addEventListener("mouseleave", function () {
-    submenu[i].style.visibility = "hidden";
-    submenu[i].style.opacity = "0";
-    submenu[i].style.pointerEvents = "none";
-  });
-}
+
+// =====================================
+// 2. SEARCH BUTTON
+// =====================================
 
 let search = document.querySelector(".shopping-search-btn");
-// console.log(search);
-let show = document.querySelector(".offcanvas.offcanvas-top");
-let searchclose = document.querySelector(".search-close");
-// console.log(show);
+let searchBox = document.querySelector(".offcanvas.offcanvas-top");
+let searchClose = document.querySelector(".search-close");
 
-search.addEventListener("click", function () {
-  show.classList.add("showsearch");
-});
+if (search && searchBox) {
 
-searchclose.addEventListener("click", function () {
-  show.classList.remove("showsearch");
-});
+    search.addEventListener("click", function () {
+        searchBox.classList.add("showsearch");
+    });
 
-let cartbtn = document.querySelector(".shopping-cart-btn");
-let card = document.querySelector(".aside-cart-wrapper");
-let cardclose = document.querySelector(".btn-aside-cart-close");
-cartbtn.addEventListener("click", function () {
-  card.classList.add("showsearch");
-});
-
-cardclose.addEventListener("click", function () {
-  card.classList.remove("showsearch");
-});
-
-let prevbtn = document.querySelector(".swiper-btn-prev");
-let sec2 = document.querySelector(".swiper-slide-duplicate");
-let sec1 = document.querySelector(".swiper-slide-visible");
-prevbtn.addEventListener("click", function () {
-  sec2.classList.toggle("showsec2");
-  sec1.classList.toggle("hidesec1");
-});
-
-let nextbtn = document.querySelector(".swiper-btn-next");
-nextbtn.addEventListener("click", function () {
-  sec2.classList.toggle("showsec2");
-  sec1.classList.toggle("hidesec1");
-});
-
-function setActiveTab(clickedLi) {
-  let listItems = document.querySelectorAll(".isotope-filter button");
-  listItems.forEach((li) => {
-    li.classList.remove("active");
-  });
-  clickedLi.classList.add("active");
 }
 
-let ourproducts = document.querySelectorAll(".isotope-item");
-// console.log(ourproducts);
+if (searchClose && searchBox) {
 
-function shownewtools() {
-  for (let i = 0; i < ourproducts.length; i++) {
-    if (!ourproducts[i].classList.contains("new")) {
-  
-      ourproducts[i].classList.remove("scaleshow");
-      ourproducts[i].classList.add("zeroscale");
-      setTimeout(() => {
-        ourproducts[i].style.display = "none";
-      }, 200);
-    } else {
-    
-      ourproducts[i].style.display = "block";
-      setTimeout(() => {
-        ourproducts[i].classList.remove("zeroscale");
-        ourproducts[i].classList.add("scaleshow");
-      }, 200);
+    searchClose.addEventListener("click", function () {
+        searchBox.classList.remove("showsearch");
+    });
+
+}
+
+
+// =====================================
+// 3. SHOPPING CART PANEL
+// =====================================
+
+let cartButton = document.querySelector(".shopping-cart-btn");
+let cartBox = document.querySelector(".aside-cart-wrapper");
+let cartClose = document.querySelector(".btn-aside-cart-close");
+
+if (cartButton && cartBox) {
+
+    cartButton.addEventListener("click", function () {
+        cartBox.classList.add("showsearch");
+    });
+
+}
+
+if (cartClose && cartBox) {
+
+    cartClose.addEventListener("click", function () {
+        cartBox.classList.remove("showsearch");
+    });
+
+}
+
+
+// =====================================
+// 4. PRODUCT FILTERING
+// =====================================
+
+let products = document.querySelectorAll(".isotope-item");
+
+function showProducts(category) {
+
+    for (let i = 0; i < products.length; i++) {
+
+        if (category == "all") {
+
+            products[i].style.display = "block";
+
+        } else if (products[i].classList.contains(category)) {
+
+            products[i].style.display = "block";
+
+        } else {
+
+            products[i].style.display = "none";
+
+        }
+
     }
-  }
+
 }
 
 function showalltools() {
-  for (let i = 0; i < ourproducts.length; i++) {
-    ourproducts[i].style.display = "block";
-    setTimeout(() => {
-      ourproducts[i].classList.remove("zeroscale");
-      ourproducts[i].classList.add("scaleshow");
-    }, 200);
-  }
+    showProducts("all");
+}
+
+function shownewtools() {
+    showProducts("new");
 }
 
 function showbesttools() {
-  for (let i = 0; i < ourproducts.length; i++) {
-    if (!ourproducts[i].classList.contains("best")) {
-      ourproducts[i].classList.remove("scaleshow");
-      ourproducts[i].classList.add("zeroscale");
-      setTimeout(() => {
-        ourproducts[i].style.display = "none";
-      }, 200);
-    } else {
-      ourproducts[i].style.display = "block";
-      setTimeout(() => {
-        ourproducts[i].classList.remove("zeroscale");
-        ourproducts[i].classList.add("scaleshow");
-      }, 200);
-    }
-  }
+    showProducts("best");
 }
 
 function showsfeaturetools() {
-  for (let i = 0; i < ourproducts.length; i++) {
-    if (!ourproducts[i].classList.contains("feature")) {
-      ourproducts[i].classList.remove("scaleshow");
-      ourproducts[i].classList.add("zeroscale");
-      setTimeout(() => {
-        ourproducts[i].style.display = "none";
-      }, 10);
-    } else {
-      ourproducts[i].style.display = "block";
-      setTimeout(() => {
-        ourproducts[i].classList.remove("zeroscale");
-        ourproducts[i].classList.add("scaleshow");
-      }, 10);
-    }
-  }
+    showProducts("feature");
 }
 
 function showselltools() {
-  for (let i = 0; i < ourproducts.length; i++) {
-    if (!ourproducts[i].classList.contains("sell")) {
-      ourproducts[i].classList.remove("scaleshow");
-      ourproducts[i].classList.add("zeroscale");
-      setTimeout(() => {
-        ourproducts[i].style.display = "none";
-      }, 10);
-    } else {
-      ourproducts[i].style.display = "block";
-      setTimeout(() => {
-        ourproducts[i].classList.remove("zeroscale");
-        ourproducts[i].classList.add("scaleshow");
-      }, 10);
-    }
-  }
+    showProducts("sell");
 }
 
-//add product to wishlist
 
-let wishproduct = document.querySelectorAll(".product-action-modal");
-let viewproduct = document.querySelector(".product-cart-view-modal");
+// =====================================
+// 5. ACTIVE FILTER BUTTON
+// =====================================
+
+function setActiveTab(clickedButton) {
+
+    let buttons = document.querySelectorAll(".isotope-filter button");
+
+    for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+    }
+
+    clickedButton.classList.add("active");
+
+}
+
+
+// =====================================
+// 6. WISHLIST
+// =====================================
+
+let wishProducts = document.querySelectorAll(".product-action-modal");
+let quickView = document.querySelector(".product-cart-view-modal");
+
 function wishbtn() {
-  wishproduct[0].classList.add("show");
-  viewproduct.classList.remove("show");
+
+    if (wishProducts.length > 0) {
+        wishProducts[0].classList.add("show");
+    }
+
+    if (quickView) {
+        quickView.classList.remove("show");
+    }
+
 }
 
 function wishclose() {
-  wishproduct[0].classList.remove("show");
+
+    if (wishProducts.length > 0) {
+        wishProducts[0].classList.remove("show");
+    }
+
 }
 
-//all produt to cart
-let productparent = document.querySelector(".aside-cart-product-list");
-let cartitems;
-productcount = -1;
+
+// =====================================
+// 7. ADD PRODUCT TO CART
+// =====================================
+
+let cartList = document.querySelector(".aside-cart-product-list");
+
 function cartshow() {
-  wishproduct[1].classList.add("show");
 
-  viewproduct.classList.remove("show");
-  productcount++;
-  productparent.innerHTML += `<li class="aside-product-list-item">
-                        <a onclick="Remove(${productcount})" href="#/" class="remove">×</a>
-                        <a href="single-product.html">
-                            <img src="assets/img/shop/product-mini/2.webp" width="90" height="110" alt="Image-HasTech">
-                            <span class="product-title">Quickiin Mens shoes</span>
-                        </a>
-                        <span class="product-price">1 × £20.00</span>
-                    </li>`;
+    if (wishProducts.length > 1) {
+        wishProducts[1].classList.add("show");
+    }
 
-  /// remoove cart items
-   cartitems = document.querySelectorAll(".aside-product-list-item");
-  
+    if (quickView) {
+        quickView.classList.remove("show");
+    }
+
+    if (cartList) {
+
+        cartList.innerHTML +=
+            '<li class="aside-cart-product-list-item">' +
+
+            '<a href="#/" onclick="Remove(this)" class="remove">×</a>' +
+
+            '<span class="product-title">Quickiin Mens shoes</span>' +
+
+            '<span class="product-price">1 × £20.00</span>' +
+
+            '</li>';
+
+    }
+
 }
 
-function Remove(num) {
-  cartitems[num].classList.add("removeitem");
+function Remove(button) {
+    button.parentElement.remove();
 }
 
 function cartclose() {
-  wishproduct[1].classList.remove("show");
+
+    if (wishProducts.length > 1) {
+        wishProducts[1].classList.remove("show");
+    }
+
 }
 
+
+// =====================================
+// 8. PRODUCT QUICK VIEW
+// =====================================
+
 function productshow() {
-  viewproduct.classList.add("show");
+
+    if (quickView) {
+        quickView.classList.add("show");
+    }
+
 }
 
 function productclose() {
-  viewproduct.classList.remove("show");
+
+    if (quickView) {
+        quickView.classList.remove("show");
+    }
+
 }
 
-let product_quantity = document.querySelector(".pro-qty input");
+
+// =====================================
+// 9. PRODUCT QUANTITY
+// =====================================
+
+let quantity = document.querySelector(".pro-qty input");
 let decrease = document.querySelector(".dec");
 let increase = document.querySelector(".inc");
-count = 1;
 
-decrease.addEventListener("click", function () {
-  if (count > 1) {
-    count--;
-    product_quantity.value = count;
-  }
-});
+let count = 1;
 
-increase.addEventListener("click", function () {
-  count++;
-  product_quantity.value = count;
-});
+if (decrease && quantity) {
 
+    decrease.addEventListener("click", function () {
 
+        if (count > 1) {
 
+            count = count - 1;
+            quantity.value = count;
+
+        }
+
+    });
+
+}
+
+if (increase && quantity) {
+
+    increase.addEventListener("click", function () {
+
+        count = count + 1;
+        quantity.value = count;
+
+    });
+
+}
